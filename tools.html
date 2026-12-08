@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>More Tools | CivicClear — Angel's Vision LLC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <a href="./index.html" class="font-bold text-xl text-slate-900">CivicClear</a>
+        <span class="block text-xs text-slate-500">Community Access Suite • Angel's Vision LLC</span>
+      </div>
+      <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-4 text-sm">
+        <a href="./index.html" class="text-slate-700 hover:text-teal-700 font-medium">PDF Converter</a>
+        <a href="./tools.html" class="text-teal-700 font-semibold">More Tools</a>
+        <a href="./plans.html" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-4 py-2 rounded-lg">Plans</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    <section class="max-w-2xl">
+      <h1 class="text-3xl font-extrabold text-slate-900">Connected Accessibility &amp; Plain-Language Tools</h1>
+      <p class="mt-2 text-slate-600">
+        Part of the same CivicClear site—simplify dense text into plain language or jump straight back to the PDF converter or plans.
+      </p>
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4 max-w-3xl">
+      <h2 class="text-lg font-bold text-slate-900">Quick Plain-Language &amp; Reading Helper</h2>
+      <p class="text-xs text-slate-600">
+        Paste confusing notice text, clinic instructions, or program rules below to break it into shorter, easier-to-read sentences and listen aloud.
+      </p>
+      <textarea id="rawTextInput" rows="4" placeholder="Paste policy wording, instructions, or notice text here..." class="w-full rounded-xl border border-slate-300 p-3 text-sm"></textarea>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="simplifyBtn" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold px-4 py-2.5 rounded-lg">
+          Format Into Plain Lines
+        </button>
+        <button type="button" id="speakToolBtn" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-semibold px-4 py-2.5 rounded-lg">
+          Read Lines Aloud
+        </button>
+        <button type="button" id="stopToolBtn" class="bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-semibold px-4 py-2.5 rounded-lg">
+          Stop Audio
+        </button>
+      </div>
+      <div id="simplifiedOutput" class="bg-sky-50 border-l-4 border-sky-600 p-4 rounded-r-lg text-sm text-sky-950 space-y-1.5">
+        <p class="font-semibold">Simplified lines will appear here.</p>
+      </div>
+    </section>
+
+    <section class="grid md:grid-cols-2 gap-5 max-w-3xl">
+      <a href="./index.html" class="block bg-white hover:border-teal-600 border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <h3 class="font-bold text-base text-slate-900">PDF &amp; Form Converter →</h3>
+        <p class="text-xs text-slate-600 mt-1">Upload a PDF to view it side-by-side, switch Form/Document views, and export HTML.</p>
+      </a>
+      <a href="./plans.html" class="block bg-white hover:border-teal-600 border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <h3 class="font-bold text-base text-slate-900">View Plans ($299–$499/mo) →</h3>
+        <p class="text-xs text-slate-600 mt-1">Compare Core Access and Full Suite under Angel's Vision LLC.</p>
+      </a>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap justify-between gap-4">
+      <span>CivicClear — A Service of Angel's Vision LLC</span>
+      <div class="flex gap-4">
+        <a href="./index.html" class="hover:underline">Converter</a>
+        <a href="./tools.html" class="hover:underline">More Tools</a>
+        <a href="./plans.html" class="hover:underline">Plans</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function formatLines() {
+        const raw = document.getElementById('rawTextInput').value.trim();
+        const out = document.getElementById('simplifiedOutput');
+        if (!raw) {
+          out.innerHTML = '<p class="text-xs text-sky-900">Paste some text first to split it into clean reading lines.</p>';
+          return;
+        }
+        const sentences = raw
+          .replace(/\s+/g, ' ')
+          .split(/(?<=[.!?])\s+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        out.innerHTML = sentences
+          .map(line => `<p>• ${line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>`)
+          .join('');
+      }
+
+      function readOut() {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const text = document.getElementById('simplifiedOutput').innerText.trim();
+        if (!text) return;
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      document.getElementById('simplifyBtn').addEventListener('click', formatLines);
+      document.getElementById('speakToolBtn').addEventListener('click', readOut);
+      document.getElementById('stopToolBtn').addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      });
+    })();
+  </script>
+</body>
+</html>

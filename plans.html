@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plans &amp; Subscriptions | CivicClear — Angel's Vision LLC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <a href="./index.html" class="font-bold text-xl text-slate-900">CivicClear</a>
+        <span class="block text-xs text-slate-500">Community Access Suite • Angel's Vision LLC</span>
+      </div>
+      <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-4 text-sm">
+        <a href="./index.html" class="text-slate-700 hover:text-teal-700 font-medium">PDF Converter</a>
+        <a href="./tools.html" class="text-slate-700 hover:text-teal-700 font-medium">More Tools</a>
+        <a href="./plans.html" class="text-teal-700 font-semibold">Plans</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 space-y-8">
+    <section class="text-center max-w-2xl mx-auto">
+      <h1 class="text-3xl font-extrabold text-slate-900">Simple Monthly Plans for Towns, Schools &amp; Clinics</h1>
+      <p class="mt-2 text-slate-600">
+        Offered under <strong>Angel's Vision LLC</strong>. Switch back to <a href="./index.html" class="text-teal-700 underline">PDF Converter</a> or <a href="./tools.html" class="text-teal-700 underline">More Tools</a> anytime.
+      </p>
+    </section>
+
+    <section class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-4">
+        <div>
+          <h2 class="font-bold text-lg text-slate-900">Core Access</h2>
+          <p class="text-3xl font-extrabold mt-1 text-slate-900">$299<span class="text-sm font-normal text-slate-500">/mo</span></p>
+          <p class="text-xs text-slate-600 mt-2">Form &amp; document conversions, Calm Mode, read-aloud audio, QR codes, and standalone HTML export.</p>
+        </div>
+        <button type="button" data-plan="Core Access ($299/mo)" class="plan-btn w-full bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold py-2.5 px-4 rounded-xl">
+          Choose Core Access
+        </button>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-4">
+        <div>
+          <h2 class="font-bold text-lg text-slate-900">Full Suite</h2>
+          <p class="text-3xl font-extrabold mt-1 text-slate-900">$499<span class="text-sm font-normal text-slate-500">/mo</span></p>
+          <p class="text-xs text-slate-600 mt-2">Higher conversion volume, plain-language &amp; extra tool access, and priority feature requests.</p>
+        </div>
+        <button type="button" data-plan="Full Suite ($499/mo)" class="plan-btn w-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold py-2.5 px-4 rounded-xl">
+          Choose Full Suite
+        </button>
+      </div>
+    </section>
+
+    <section id="checkoutPanel" class="hidden bg-white border border-teal-300 rounded-2xl p-6 shadow-sm max-w-xl mx-auto space-y-3">
+      <h3 id="checkoutTitle" class="font-bold text-base text-slate-900">Selected Plan</h3>
+      <p id="checkoutNote" class="text-xs text-slate-600"></p>
+      <form id="planForm" class="space-y-3">
+        <input id="orgName" type="text" required placeholder="Organization name (town, school, clinic, or partner)" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2" />
+        <input id="workEmail" type="email" required placeholder="Work email address" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2" />
+        <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold px-4 py-2.5 rounded-lg">
+          Continue
+        </button>
+      </form>
+      <p id="planStatus" class="hidden text-xs bg-teal-50 text-teal-900 border border-teal-200 rounded-lg p-3"></p>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap justify-between gap-4">
+      <span>CivicClear — A Service of Angel's Vision LLC</span>
+      <div class="flex gap-4">
+        <a href="./index.html" class="hover:underline">Converter</a>
+        <a href="./tools.html" class="hover:underline">More Tools</a>
+        <a href="./plans.html" class="hover:underline">Plans</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STRIPE_URLS = {
+        'Core Access ($299/mo)': '',
+        'Full Suite ($499/mo)': ''
+      };
+      let chosenPlan = 'Core Access ($299/mo)';
+
+      document.querySelectorAll('.plan-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          chosenPlan = btn.getAttribute('data-plan');
+          const stripeUrl = STRIPE_URLS[chosenPlan];
+          if (stripeUrl && /^https?:\/\//i.test(stripeUrl)) {
+            window.open(stripeUrl, '_blank', 'noopener');
+            return;
+          }
+          document.getElementById('checkoutTitle').textContent = chosenPlan + " — Angel's Vision LLC";
+          document.getElementById('checkoutNote').textContent = 'Paste your Stripe Payment Link into STRIPE_URLS when ready, or log a subscription request below.';
+          document.getElementById('planStatus').classList.add('hidden');
+          document.getElementById('checkoutPanel').classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('planForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const org = document.getElementById('orgName').value.trim();
+        const email = document.getElementById('workEmail').value.trim();
+        const status = document.getElementById('planStatus');
+        status.textContent = `Request noted for ${org} (${email}) on ${chosenPlan}.`;
+        status.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
