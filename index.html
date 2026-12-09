@@ -221,16 +221,23 @@
     </section>
 
     <section id="pricing" class="grid md:grid-cols-2 gap-5 max-w-3xl mx-auto">
-      <div class="bg-white border border-slate-200 rounded-2xl p-5">
-        <h3 class="font-bold text-base">Core Access</h3>
-        <p class="text-2xl font-extrabold mt-1">$299<span class="text-xs font-normal text-slate-500">/mo</span></p>
+      <a href="https://buy.stripe.com/4gMaEZeArfyF9oG2zs0VO01" target="_blank" rel="noopener noreferrer" id="corePlanCard" class="block text-left bg-white hover:border-teal-600 border border-slate-200 rounded-2xl p-5 shadow-sm transition">
+        <h3 class="font-bold text-base text-slate-900">Core Access</h3>
+        <p class="text-2xl font-extrabold mt-1 text-slate-900">$299<span class="text-xs font-normal text-slate-500">/mo</span></p>
         <p class="text-xs text-slate-600 mt-2">Form &amp; document conversions, Calm Mode, read-aloud, and flyer QR codes.</p>
-      </div>
-      <div class="bg-white border border-slate-200 rounded-2xl p-5">
-        <h3 class="font-bold text-base">Full Suite</h3>
-        <p class="text-2xl font-extrabold mt-1">$499<span class="text-xs font-normal text-slate-500">/mo</span></p>
+        <span class="mt-4 inline-block text-xs font-semibold bg-teal-700 text-white px-3.5 py-2 rounded-lg">
+          Select Core Access
+        </span>
+      </a>
+
+      <a href="https://buy.stripe.com/00w6oJfEvael9oG7TM0VO02" target="_blank" rel="noopener noreferrer" id="suitePlanCard" class="block text-left bg-white hover:border-teal-600 border border-slate-200 rounded-2xl p-5 shadow-sm transition">
+        <h3 class="font-bold text-base text-slate-900">Full Suite</h3>
+        <p class="text-2xl font-extrabold mt-1 text-slate-900">$499<span class="text-xs font-normal text-slate-500">/mo</span></p>
         <p class="text-xs text-slate-600 mt-2">Higher volume, plain-language &amp; language options, and custom feature requests.</p>
-      </div>
+        <span class="mt-4 inline-block text-xs font-semibold bg-slate-900 text-white px-3.5 py-2 rounded-lg">
+          Select Full Suite
+        </span>
+      </a>
     </section>
   </main>
 
@@ -244,6 +251,10 @@
   <script>
     (function () {
       const STORAGE_KEY = 'civicclear_saved_items_clean';
+      const STRIPE_LINKS = {
+        core: 'https://buy.stripe.com/4gMaEZeArfyF9oG2zs0VO01',
+        suite: 'https://buy.stripe.com/00w6oJfEvael9oG7TM0VO02'
+      };
       let currentPdfUrl = null;
       let hasConvertedItem = false;
       let currentDocData = null;
